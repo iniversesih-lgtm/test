@@ -8,6 +8,7 @@ const pageTitles: { [key: string]: string } = {
   '/quests': 'Eco-Quests',
   '/rewards': 'Rewards Gallery',
   '/leaderboard': 'Leaderboard',
+  '/login': 'Login',
 };
 
 export function AppHeader() {

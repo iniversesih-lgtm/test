@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Award, LayoutDashboard, Leaf, Sprout, Trophy } from 'lucide-react';
+import { Award, LayoutDashboard, Leaf, Sprout, Trophy, LogOut } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
@@ -14,6 +14,8 @@ import {
 } from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { user } from '@/lib/data';
+import { useRouter } from 'next/navigation';
+
 
 const menuItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -24,6 +26,12 @@ const menuItems = [
 
 export function AppSidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+
+  const handleLogout = () => {
+    // In a real app, you'd handle logout logic here
+    router.push('/login');
+  };
 
   return (
     <Sidebar>
@@ -53,6 +61,17 @@ export function AppSidebar() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
+             <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={handleLogout}
+                tooltip={{ children: 'Logout' }}
+                variant="default"
+                size="lg"
+              >
+                <LogOut />
+                <span>Logout</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
           </SidebarMenu>
         </SidebarContent>
         

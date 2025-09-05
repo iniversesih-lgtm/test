@@ -5,6 +5,8 @@ import { CheckCircle2 } from "lucide-react";
 import { QuestSubmissionDialog } from "./QuestSubmissionDialog";
 
 export function QuestCard({ quest }: { quest: Quest }) {
+  const { icon: Icon, ...serializableQuest } = quest;
+
   return (
     <Card className="flex flex-col">
       <CardHeader>
@@ -13,7 +15,7 @@ export function QuestCard({ quest }: { quest: Quest }) {
             <CardTitle className="text-xl">{quest.title}</CardTitle>
             <CardDescription>{quest.description}</CardDescription>
           </div>
-          <quest.icon className="w-8 h-8 text-muted-foreground" />
+          <Icon className="w-8 h-8 text-muted-foreground" />
         </div>
       </CardHeader>
       <CardContent className="flex-grow">
@@ -31,7 +33,7 @@ export function QuestCard({ quest }: { quest: Quest }) {
         ) : (
             <div></div>
         )}
-        <QuestSubmissionDialog quest={quest} />
+        <QuestSubmissionDialog quest={serializableQuest} />
       </CardFooter>
     </Card>
   );

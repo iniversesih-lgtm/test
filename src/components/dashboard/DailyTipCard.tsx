@@ -19,7 +19,7 @@ const defaultTip: EcoTip = {
 };
 
 function TipContent({ tip, isLoading, onRegenerate }: { tip: EcoTip | null, isLoading: boolean, onRegenerate: () => void }) {
-  if (isLoading) {
+  if (isLoading && !tip) {
     return (
       <div className="space-y-2">
         <Skeleton className="h-6 w-3/4" />

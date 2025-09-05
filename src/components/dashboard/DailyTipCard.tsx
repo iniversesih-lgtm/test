@@ -19,9 +19,10 @@ async function Tip() {
   } catch (error) {
     console.error("Failed to fetch eco-tip:", error);
     return (
-      <p className="text-lg text-destructive-foreground bg-destructive/80 p-3 rounded-md">
-        Could not load tip. Please try again later.
-      </p>
+       <>
+        <p className="text-lg font-semibold">&quot;Use a reusable water bottle instead of buying single-use plastic ones.&quot;</p>
+        <p className="text-sm text-muted-foreground mt-2">This simple change reduces plastic waste and saves the energy used to produce, transport, and dispose of plastic bottles. A default tip is shown when a personalized one can't be fetched.</p>
+      </>
     );
   }
 }

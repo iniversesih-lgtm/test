@@ -3,7 +3,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
-import { AppSidebar } from '@/components/AppSidebar';
+import { AppSidebar, TeacherSidebar } from '@/components/AppSidebar';
 import { AppHeader } from '@/components/AppHeader';
 import { Toaster } from "@/components/ui/toaster";
 import { usePathname } from 'next/navigation';
@@ -33,14 +33,17 @@ export default function RootLayout({
 function Layout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isLoginPage = pathname === '/login';
+  const isTeacherRoute = pathname.startsWith('/teacher');
 
   if (isLoginPage) {
     return <>{children}</>;
   }
 
+  const SidebarComponent = isTeacherRoute ? TeacherSidebar : AppSidebar;
+
   return (
     <SidebarProvider>
-        <AppSidebar />
+        <SidebarComponent />
         <SidebarInset>
           <div className="flex flex-col min-h-screen">
             <AppHeader />

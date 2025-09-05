@@ -19,6 +19,21 @@ export const user: UserType = {
   ],
 };
 
+export const teacher: UserType = {
+  name: "Ms. Priya Singh",
+  email: "priya.singh@example.com",
+  avatarUrl: "https://picsum.photos/100/100?t=1",
+  ecoScore: 0,
+  points: 0,
+  completedQuests: [],
+  impact: {
+    trees: 0,
+    waste: 0,
+  },
+  location: "Punjab",
+  badges: [],
+};
+
 export const quests: QuestType[] = [
   { id: "q1", title: "Waste Segregation 101", description: "Properly segregate waste at home for a week. Submit a photo of your segregated bins.", points: 50, category: 'Waste', icon: Recycle, isCompleted: true },
   { id: "q2", title: "DIY Compost Bin", description: "Create your own compost bin from household materials. Share your creation!", points: 100, category: 'Waste', icon: Recycle, isCompleted: true },

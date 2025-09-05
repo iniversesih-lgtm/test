@@ -9,6 +9,9 @@ const pageTitles: { [key: string]: string } = {
   '/rewards': 'Rewards Gallery',
   '/leaderboard': 'Leaderboard',
   '/login': 'Login',
+  '/teacher/dashboard': 'Teacher Dashboard',
+  '/teacher/students': 'Manage Students',
+  '/teacher/quests': 'Manage Quests',
 };
 
 export function AppHeader() {

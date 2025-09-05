@@ -1,0 +1,41 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { localLeaderboard } from "@/lib/data";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { UserPlus } from "lucide-react";
+
+export default function ManageStudentsPage() {
+  return (
+    <div className="flex flex-col gap-8">
+        <div className="flex justify-between items-center">
+            <h2 className="text-2xl font-bold font-headline">Manage Students</h2>
+            <div className="flex gap-2">
+                <Input placeholder="Search students..." className="w-64" />
+                <Button><UserPlus className="mr-2"/>Add Student</Button>
+            </div>
+        </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>Class Roster</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {localLeaderboard.map((student) => (
+              <div key={student.rank} className="flex items-center gap-4 p-2 border rounded-lg">
+                <Avatar>
+                    <AvatarImage src={student.avatarUrl} alt={student.name} data-ai-hint="profile avatar" />
+                    <AvatarFallback>{student.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <div>
+                    <p className="font-semibold">{student.name}</p>
+                    <p className="text-sm text-muted-foreground">Score: {student.score}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

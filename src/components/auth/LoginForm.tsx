@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils';
 import { buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { useToast } from '@/hooks/use-toast';
 import { Leaf } from 'lucide-react';
 
@@ -18,6 +19,7 @@ interface LoginFormProps extends React.HTMLAttributes<HTMLDivElement> {}
 const loginSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email address.' }),
   password: z.string().min(1, { message: 'Password is required.' }),
+  role: z.enum(['student', 'teacher'], { required_error: 'Please select a role.' }),
 });
 
 type FormData = z.infer<typeof loginSchema>;
@@ -26,17 +28,18 @@ export function LoginForm({ className, ...props }: LoginFormProps) {
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<FormData>({
     resolver: zodResolver(loginSchema),
+    defaultValues: {
+      role: 'student',
+    },
   });
   const router = useRouter();
   const { toast } = useToast();
 
   async function onSubmit(data: FormData) {
-    // In a real app, you'd authenticate with a backend.
-    // Here, we'll just simulate a successful login.
-    console.log(data);
     await new Promise(resolve => setTimeout(resolve, 1000));
     
     toast({
@@ -44,7 +47,11 @@ export function LoginForm({ className, ...props }: LoginFormProps) {
         description: "Welcome back!",
     });
 
-    router.push('/');
+    if (data.role === 'teacher') {
+      router.push('/teacher/dashboard');
+    } else {
+      router.push('/');
+    }
   }
 
   return (
@@ -81,6 +88,29 @@ export function LoginForm({ className, ...props }: LoginFormProps) {
             {errors?.password && (
               <p className="px-1 text-xs text-destructive">
                 {errors.password.message}
+              </p>
+            )}
+          </div>
+          <div className="grid gap-2">
+            <Label>Role</Label>
+            <RadioGroup
+              defaultValue="student"
+              className="flex gap-4"
+              onValueChange={(value: 'student' | 'teacher') => setValue('role', value)}
+              disabled={isSubmitting}
+            >
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="student" id="student" />
+                <Label htmlFor="student">Student</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="teacher" id="teacher" />
+                <Label htmlFor="teacher">Teacher</Label>
+              </div>
+            </RadioGroup>
+             {errors?.role && (
+              <p className="px-1 text-xs text-destructive">
+                {errors.role.message}
               </p>
             )}
           </div>

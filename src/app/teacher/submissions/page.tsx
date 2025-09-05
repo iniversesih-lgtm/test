@@ -1,8 +1,11 @@
+'use client';
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
+import { useToast } from "@/hooks/use-toast";
 
 const submissions = [
     {
@@ -24,6 +27,23 @@ const submissions = [
 ]
 
 export default function ReviewSubmissionsPage() {
+    const { toast } = useToast();
+
+    const handleApprove = (studentName: string, questTitle: string) => {
+        toast({
+            title: "Submission Approved",
+            description: `${studentName}'s submission for "${questTitle}" has been approved.`,
+        });
+    };
+
+    const handleRequestRevision = (studentName: string, questTitle: string) => {
+        toast({
+            title: "Revision Requested",
+            description: `A revision has been requested for ${studentName}'s submission of "${questTitle}".`,
+            variant: "destructive"
+        });
+    };
+
   return (
     <div className="flex flex-col gap-8">
       <h2 className="text-2xl font-bold font-headline">Review Submissions</h2>
@@ -52,8 +72,8 @@ export default function ReviewSubmissionsPage() {
                         </blockquote>
                     )}
                     <div className="flex justify-end gap-2">
-                        <Button variant="outline">Request Revision</Button>
-                        <Button>Approve</Button>
+                        <Button variant="outline" onClick={() => handleRequestRevision(submission.studentName, submission.questTitle)}>Request Revision</Button>
+                        <Button onClick={() => handleApprove(submission.studentName, submission.questTitle)}>Approve</Button>
                     </div>
                 </CardContent>
             </Card>

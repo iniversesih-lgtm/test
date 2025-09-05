@@ -6,6 +6,7 @@ import { MyBadges } from '@/components/dashboard/MyBadges';
 import { RecentActivity } from '@/components/dashboard/RecentActivity';
 import { Progress } from '@/components/ui/progress';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { DailyTipCard } from '@/components/dashboard/DailyTipCard';
 
 export default function StudentProfilePage() {
   const student = user; 
@@ -30,11 +31,14 @@ export default function StudentProfilePage() {
           </CardContent>
         </Card>
       </div>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+           <DailyTipCard />
+        </div>
         <ImpactStatsCard impact={user.impact} />
-        <MyBadges badges={student.badges} />
       </div>
-      <div className="grid gap-4 lg:grid-cols-1">
+       <div className="grid gap-4 lg:grid-cols-2">
+        <MyBadges badges={student.badges} />
         <RecentActivity />
       </div>
     </div>

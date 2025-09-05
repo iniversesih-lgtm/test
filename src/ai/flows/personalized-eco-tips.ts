@@ -31,6 +31,7 @@ const prompt = ai.definePrompt({
   name: 'personalizedEcoTipPrompt',
   input: {schema: PersonalizedEcoTipInputSchema},
   output: {schema: PersonalizedEcoTipOutputSchema},
+  model: 'googleai/gemini-1.5-flash',
   prompt: `You are an expert environmentalist who provides actionable, personalized, and location-specific eco-friendly tips.
 
 Based on the user's profile below, generate a new, unique, and insightful tip. Avoid generic advice. The tip should be relevant to their location and should not be directly related to the quests they have already completed.

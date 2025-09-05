@@ -1,7 +1,6 @@
 import { user } from '@/lib/data';
 import { ProfileHeader } from '@/components/dashboard/ProfileHeader';
 import { StatCard } from '@/components/dashboard/StatCard';
-import { DailyTipCard } from '@/components/dashboard/DailyTipCard';
 import { ImpactStatsCard } from '@/components/dashboard/ImpactStatsCard';
 import { MyBadges } from '@/components/dashboard/MyBadges';
 import { RecentActivity } from '@/components/dashboard/RecentActivity';
@@ -31,12 +30,11 @@ export default function StudentProfilePage() {
           </CardContent>
         </Card>
       </div>
-      <div className="grid gap-4 lg:grid-cols-3">
-        <DailyTipCard />
-        <ImpactStatsCard impact={user.impact} />
-      </div>
       <div className="grid gap-4 lg:grid-cols-2">
+        <ImpactStatsCard impact={user.impact} />
         <MyBadges badges={student.badges} />
+      </div>
+      <div className="grid gap-4 lg:grid-cols-1">
         <RecentActivity />
       </div>
     </div>

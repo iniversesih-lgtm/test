@@ -17,7 +17,11 @@ const pageTitles: { [key: string]: string } = {
 
 export function AppHeader() {
   const pathname = usePathname();
-  const title = pageTitles[pathname] || 'EcoAction';
+  let title = pageTitles[pathname] || 'EcoAction';
+
+  if (pathname.startsWith('/teacher/students/')) {
+    title = "Student Profile";
+  }
 
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6">

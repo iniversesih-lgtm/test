@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { UserPlus, Copy } from "lucide-react";
 import { AddStudentDialog } from "@/components/teacher/AddStudentDialog";
 import { useToast } from "@/hooks/use-toast";
+import Link from "next/link";
 
 export default function ManageStudentsPage() {
     const { toast } = useToast();
@@ -48,7 +49,7 @@ export default function ManageStudentsPage() {
         <CardContent>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {localLeaderboard.map((student) => (
-              <div key={student.rank} className="flex items-center gap-4 p-2 border rounded-lg">
+              <Link href={`/teacher/students/${student.id}`} key={student.id} className="flex items-center gap-4 p-2 border rounded-lg hover:bg-muted transition-colors">
                 <Avatar>
                     <AvatarImage src={student.avatarUrl} alt={student.name} data-ai-hint="profile avatar" />
                     <AvatarFallback>{student.name.charAt(0)}</AvatarFallback>
@@ -57,7 +58,7 @@ export default function ManageStudentsPage() {
                     <p className="font-semibold">{student.name}</p>
                     <p className="text-sm text-muted-foreground">Score: {student.score}</p>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </CardContent>

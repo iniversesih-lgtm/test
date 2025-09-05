@@ -59,19 +59,19 @@ export const allBadges: BadgeType[] = [
 ];
 
 export const localLeaderboard: LeaderboardEntryType[] = [
-  { rank: 1, name: "Riya Gupta", avatarUrl: "https://picsum.photos/100/100?a=1", score: 1800 },
-  { rank: 2, name: "Aarav Sharma", avatarUrl: "https://picsum.photos/100/100?a=2", score: 1250 },
-  { rank: 3, name: "Sameer Singh", avatarUrl: "https://picsum.photos/100/100?a=3", score: 1100 },
-  { rank: 4, name: "Priya Kaur", avatarUrl: "https://picsum.photos/100/100?a=4", score: 950 },
-  { rank: 5, name: "Rohan Verma", avatarUrl: "https://picsum.photos/100/100?a=5", score: 800 },
+  { id: "STU-RIYA-GUPTA-789", rank: 1, name: "Riya Gupta", avatarUrl: "https://picsum.photos/100/100?a=1", score: 1800 },
+  { id: "STU-AARAV-SHARMA-123", rank: 2, name: "Aarav Sharma", avatarUrl: "https://picsum.photos/100/100?a=2", score: 1250 },
+  { id: "STU-SAMEER-SINGH-456", rank: 3, name: "Sameer Singh", avatarUrl: "https://picsum.photos/100/100?a=3", score: 1100 },
+  { id: "STU-PRIYA-KAUR-789", rank: 4, name: "Priya Kaur", avatarUrl: "https://picsum.photos/100/100?a=4", score: 950 },
+  { id: "STU-ROHAN-VERMA-123", rank: 5, name: "Rohan Verma", avatarUrl: "https://picsum.photos/100/100?a=5", score: 800 },
 ];
 
 export const globalLeaderboard: LeaderboardEntryType[] = [
-    { rank: 1, name: "John Doe", avatarUrl: "https://picsum.photos/100/100?a=6", score: 5600 },
-    { rank: 2, name: "Aisha Khan", avatarUrl: "https://picsum.photos/100/100?a=7", score: 5200 },
-    { rank: 3, name: "Kenji Tanaka", avatarUrl: "https://picsum.photos/100/100?a=8", score: 4850 },
-    { rank: 4, name: "Fatima Al-Sayed", avatarUrl: "https://picsum.photos/100/100?a=9", score: 4500 },
-    { rank: 5, name: "Maria Garcia", avatarUrl: "https://picsum.photos/100/100?a=10", score: 4300 },
-    { rank: 6, name: "Riya Gupta", avatarUrl: "https://picsum.photos/100/100?a=1", score: 1800 },
-    { rank: 7, name: "Aarav Sharma", avatarUrl: "https://picsum.photos/100/100?a=2", score: 1250 },
+    { id: "STU-JOHN-DOE-1", rank: 1, name: "John Doe", avatarUrl: "https://picsum.photos/100/100?a=6", score: 5600 },
+    { id: "STU-AISHA-KHAN-2", rank: 2, name: "Aisha Khan", avatarUrl: "https://picsum.photos/100/100?a=7", score: 5200 },
+    { id: "STU-KENJI-TANAKA-3", rank: 3, name: "Kenji Tanaka", avatarUrl: "https://picsum.photos/100/100?a=8", score: 4850 },
+    { id: "STU-FATIMA-SAYED-4", rank: 4, name: "Fatima Al-Sayed", avatarUrl: "https://picsum.photos/100/100?a=9", score: 4500 },
+    { id: "STU-MARIA-GARCIA-5", rank: 5, name: "Maria Garcia", avatarUrl: "https://picsum.photos/100/100?a=10", score: 4300 },
+    { id: "STU-RIYA-GUPTA-789", rank: 6, name: "Riya Gupta", avatarUrl: "https://picsum.photos/100/100?a=1", score: 1800 },
+    { id: "STU-AARAV-SHARMA-123", rank: 7, name: "Aarav Sharma", avatarUrl: "https://picsum.photos/100/100?a=2", score: 1250 },
 ];

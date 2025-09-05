@@ -37,6 +37,7 @@ export type Badge = {
 };
 
 export type LeaderboardEntry = {
+  id: string;
   rank: number;
   name: string;
   avatarUrl: string;

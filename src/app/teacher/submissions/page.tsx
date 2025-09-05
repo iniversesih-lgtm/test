@@ -2,9 +2,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import Link from "next/link";
 
 const submissions = [
     {
+        studentId: "STU-AARAV-SHARMA-123",
         studentName: "Aarav Sharma",
         studentAvatar: "https://picsum.photos/100/100?a=2",
         questTitle: "DIY Compost Bin",
@@ -12,6 +14,7 @@ const submissions = [
         comments: "It was fun making this! My family is excited to start composting.",
     },
     {
+        studentId: "STU-RIYA-GUPTA-789",
         studentName: "Riya Gupta",
         studentAvatar: "https://picsum.photos/100/100?a=1",
         questTitle: "Waste Segregation 101",
@@ -27,15 +30,17 @@ export default function ReviewSubmissionsPage() {
       <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
         {submissions.map((submission, index) => (
             <Card key={index}>
-                <CardHeader className="flex flex-row items-center gap-4">
-                     <Avatar>
-                        <AvatarImage src={submission.studentAvatar} alt={submission.studentName} data-ai-hint="profile avatar" />
-                        <AvatarFallback>{submission.studentName.charAt(0)}</AvatarFallback>
-                    </Avatar>
-                    <div>
-                        <CardTitle className="text-base">{submission.studentName}</CardTitle>
-                        <p className="text-sm text-muted-foreground">{submission.questTitle}</p>
-                    </div>
+                <CardHeader>
+                    <Link href={`/teacher/students/${submission.studentId}`} className="flex items-center gap-4 group">
+                         <Avatar>
+                            <AvatarImage src={submission.studentAvatar} alt={submission.studentName} data-ai-hint="profile avatar" />
+                            <AvatarFallback>{submission.studentName.charAt(0)}</AvatarFallback>
+                        </Avatar>
+                        <div>
+                            <CardTitle className="text-base group-hover:underline">{submission.studentName}</CardTitle>
+                            <p className="text-sm text-muted-foreground">{submission.questTitle}</p>
+                        </div>
+                    </Link>
                 </CardHeader>
                 <CardContent className="space-y-4">
                     <div className="aspect-video w-full overflow-hidden rounded-md">

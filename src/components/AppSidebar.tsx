@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Award, LayoutDashboard, Leaf, Sprout, Trophy, LogOut, Users, BookOpen, CheckCircle } from 'lucide-react';
+import { Award, LayoutDashboard, Leaf, Sprout, Trophy, LogOut, Users, BookOpen, CheckCircle, User as UserIcon } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
@@ -18,7 +18,7 @@ import { useRouter } from 'next/navigation';
 
 
 const studentMenuItems = [
-  { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/profile', label: 'My Profile', icon: UserIcon },
   { href: '/quests', label: 'Eco-Quests', icon: Sprout },
   { href: '/rewards', label: 'Rewards', icon: Award },
   { href: '/leaderboard', label: 'Leaderboard', icon: Trophy },
@@ -26,6 +26,7 @@ const studentMenuItems = [
 
 const teacherMenuItems = [
   { href: '/teacher/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/teacher/profile', label: 'My Profile', icon: UserIcon },
   { href: '/teacher/students', label: 'Students', icon: Users },
   { href: '/teacher/quests', label: 'Manage Quests', icon: BookOpen },
   { href: '/teacher/submissions', label: 'Submissions', icon: CheckCircle },
@@ -44,7 +45,7 @@ export function AppSidebar() {
     <Sidebar>
       <div className="flex flex-col h-full">
         <SidebarHeader className="p-4">
-          <Link href="/" className="flex items-center gap-2">
+          <Link href="/profile" className="flex items-center gap-2">
             <Leaf className="w-8 h-8 text-sidebar-primary" />
             <h1 className="text-2xl font-bold text-sidebar-foreground font-headline">EcoAction</h1>
           </Link>
@@ -83,16 +84,16 @@ export function AppSidebar() {
         </SidebarContent>
         
         <SidebarFooter className="p-4 border-t border-sidebar-border mt-auto">
-          <div className="flex items-center gap-3">
+          <Link href="/profile" className="flex items-center gap-3 group">
             <Avatar className="h-10 w-10">
               <AvatarImage src={user.avatarUrl} alt={user.name} data-ai-hint="profile avatar" />
               <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
             </Avatar>
             <div className="flex flex-col overflow-hidden">
-              <span className="font-semibold text-sm text-sidebar-foreground truncate">{user.name}</span>
+              <span className="font-semibold text-sm text-sidebar-foreground truncate group-hover:underline">{user.name}</span>
               <span className="text-xs text-sidebar-foreground/70 truncate">{user.id}</span>
             </div>
-          </div>
+          </Link>
         </SidebarFooter>
       </div>
     </Sidebar>
@@ -150,16 +151,16 @@ export function TeacherSidebar() {
         </SidebarContent>
         
         <SidebarFooter className="p-4 border-t border-sidebar-border mt-auto">
-          <div className="flex items-center gap-3">
+          <Link href="/teacher/profile" className="flex items-center gap-3 group">
             <Avatar className="h-10 w-10">
               <AvatarImage src={teacher.avatarUrl} alt={teacher.name} data-ai-hint="profile avatar" />
               <AvatarFallback>{teacher.name.charAt(0)}</AvatarFallback>
             </Avatar>
             <div className="flex flex-col overflow-hidden">
-              <span className="font-semibold text-sm text-sidebar-foreground truncate">{teacher.name}</span>
+              <span className="font-semibold text-sm text-sidebar-foreground truncate group-hover:underline">{teacher.name}</span>
               <span className="text-xs text-sidebar-foreground/70 truncate">{teacher.id}</span>
             </div>
-          </div>
+          </Link>
         </SidebarFooter>
       </div>
     </Sidebar>

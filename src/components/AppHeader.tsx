@@ -4,12 +4,14 @@ import { usePathname } from 'next/navigation';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 
 const pageTitles: { [key: string]: string } = {
-  '/': 'Dashboard',
+  '/': 'Student Dashboard',
+  '/profile': 'My Profile',
   '/quests': 'Eco-Quests',
   '/rewards': 'Rewards Gallery',
   '/leaderboard': 'Leaderboard',
   '/login': 'Login',
   '/teacher/dashboard': 'Teacher Dashboard',
+  '/teacher/profile': 'My Profile',
   '/teacher/students': 'Manage Students',
   '/teacher/quests': 'Manage Quests',
   '/teacher/submissions': 'Review Submissions',

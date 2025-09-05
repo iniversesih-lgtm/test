@@ -9,8 +9,26 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { LeaderboardEntry } from "@/lib/types";
+import Link from "next/link";
+import { user } from "@/lib/data";
 
-export function LeaderboardTable({ data }: { data: LeaderboardEntry[] }) {
+
+interface LeaderboardTableProps {
+  data: LeaderboardEntry[];
+  isTeacherView?: boolean;
+}
+
+
+export function LeaderboardTable({ data, isTeacherView }: LeaderboardTableProps) {
+  const isCurrentUser = (entry: LeaderboardEntry) => entry.id === user.id;
+
+  const getHref = (entry: LeaderboardEntry) => {
+    if (isCurrentUser(entry)) {
+        return user.role === 'teacher' ? '/teacher/profile' : '/profile';
+    }
+    return isTeacherView ? `/teacher/students/${entry.id}` : '#';
+  };
+  
   return (
     <Card>
       <CardHeader>
@@ -27,16 +45,16 @@ export function LeaderboardTable({ data }: { data: LeaderboardEntry[] }) {
           </TableHeader>
           <TableBody>
             {data.map((entry) => (
-              <TableRow key={entry.rank}>
+              <TableRow key={entry.rank} className={isCurrentUser(entry) ? 'bg-primary/10' : ''}>
                 <TableCell className="font-medium text-lg">{entry.rank}</TableCell>
                 <TableCell>
-                  <div className="flex items-center gap-3">
+                  <Link href={getHref(entry)} className="flex items-center gap-3 group">
                     <Avatar>
                       <AvatarImage src={entry.avatarUrl} alt={entry.name} data-ai-hint="profile avatar" />
                       <AvatarFallback>{entry.name.charAt(0)}</AvatarFallback>
                     </Avatar>
-                    <span className="font-medium">{entry.name}</span>
-                  </div>
+                    <span className={`font-medium ${isTeacherView || isCurrentUser(entry) ? 'group-hover:underline' : 'cursor-default'}`}>{entry.name}</span>
+                  </Link>
                 </TableCell>
                 <TableCell className="text-right font-semibold">{entry.score}</TableCell>
               </TableRow>

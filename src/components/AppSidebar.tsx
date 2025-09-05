@@ -47,7 +47,7 @@ export function AppSidebar() {
         <SidebarHeader className="p-4">
           <Link href="/profile" className="flex items-center gap-2">
             <Leaf className="w-8 h-8 text-sidebar-primary" />
-            <h1 className="text-2xl font-bold text-sidebar-foreground font-headline">EcoAction</h1>
+            <h1 className="text-2xl font-bold text-sidebar-foreground font-headline">EcoEd</h1>
           </Link>
         </SidebarHeader>
         
@@ -114,7 +114,7 @@ export function TeacherSidebar() {
         <SidebarHeader className="p-4">
           <Link href="/teacher/dashboard" className="flex items-center gap-2">
             <Leaf className="w-8 h-8 text-sidebar-primary" />
-            <h1 className="text-2xl font-bold text-sidebar-foreground font-headline">EcoAction</h1>
+            <h1 className="text-2xl font-bold text-sidebar-foreground font-headline">EcoEd</h1>
           </Link>
         </SidebarHeader>
         

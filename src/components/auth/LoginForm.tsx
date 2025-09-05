@@ -34,7 +34,7 @@ export function LoginForm({ className, ...props }: LoginFormProps) {
   } = useForm<FormData>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: 'student@ecoaction.com',
+      email: 'student@ecoed.com',
       password: 'password',
       role: 'student',
     },
@@ -45,9 +45,9 @@ export function LoginForm({ className, ...props }: LoginFormProps) {
 
   React.useEffect(() => {
     if (role === 'student') {
-      setValue('email', 'student@ecoaction.com');
+      setValue('email', 'student@ecoed.com');
     } else {
-      setValue('email', 'teacher@ecoaction.com');
+      setValue('email', 'teacher@ecoed.com');
     }
     setValue('password', 'password');
   }, [role, setValue]);

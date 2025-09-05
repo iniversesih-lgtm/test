@@ -1,6 +1,6 @@
-# EcoAction
+# EcoEd
 
-EcoAction is a gamified environmental education platform aimed at promoting ecological awareness and personal responsibility.
+EcoEd is a gamified environmental education platform aimed at promoting ecological awareness and personal responsibility.
 
 ## Features
 

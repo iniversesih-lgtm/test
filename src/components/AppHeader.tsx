@@ -19,7 +19,7 @@ const pageTitles: { [key: string]: string } = {
 
 export function AppHeader() {
   const pathname = usePathname();
-  let title = pageTitles[pathname] || 'EcoAction';
+  let title = pageTitles[pathname] || 'EcoEd';
 
   if (pathname.startsWith('/teacher/students/')) {
     title = "Student Profile";

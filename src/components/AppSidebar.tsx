@@ -1,0 +1,74 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Award, LayoutDashboard, Leaf, Sprout, Trophy } from 'lucide-react';
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarFooter,
+} from '@/components/ui/sidebar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { user } from '@/lib/data';
+
+const menuItems = [
+  { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/quests', label: 'Eco-Quests', icon: Sprout },
+  { href: '/rewards', label: 'Rewards', icon: Award },
+  { href: '/leaderboard', label: 'Leaderboard', icon: Trophy },
+];
+
+export function AppSidebar() {
+  const pathname = usePathname();
+
+  return (
+    <Sidebar>
+      <div className="flex flex-col h-full">
+        <SidebarHeader className="p-4">
+          <Link href="/" className="flex items-center gap-2">
+            <Leaf className="w-8 h-8 text-sidebar-primary" />
+            <h1 className="text-2xl font-bold text-sidebar-foreground font-headline">EcoAction</h1>
+          </Link>
+        </SidebarHeader>
+        
+        <SidebarContent className="p-4">
+          <SidebarMenu>
+            {menuItems.map((item) => (
+              <SidebarMenuItem key={item.label}>
+                <SidebarMenuButton
+                  asChild
+                  isActive={pathname === item.href}
+                  tooltip={{ children: item.label }}
+                  variant="default"
+                  size="lg"
+                >
+                  <Link href={item.href}>
+                    <item.icon />
+                    <span>{item.label}</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            ))}
+          </SidebarMenu>
+        </SidebarContent>
+        
+        <SidebarFooter className="p-4 border-t border-sidebar-border mt-auto">
+          <div className="flex items-center gap-3">
+            <Avatar className="h-10 w-10">
+              <AvatarImage src={user.avatarUrl} alt={user.name} data-ai-hint="profile avatar" />
+              <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+            </Avatar>
+            <div className="flex flex-col overflow-hidden">
+              <span className="font-semibold text-sm text-sidebar-foreground truncate">{user.name}</span>
+              <span className="text-xs text-sidebar-foreground/70 truncate">{user.email}</span>
+            </div>
+          </div>
+        </SidebarFooter>
+      </div>
+    </Sidebar>
+  );
+}

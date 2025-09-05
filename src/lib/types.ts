@@ -1,0 +1,40 @@
+import type { LucideIcon } from "lucide-react";
+
+export type User = {
+  name: string;
+  email: string;
+  avatarUrl: string;
+  ecoScore: number;
+  points: number;
+  completedQuests: string[];
+  impact: {
+    trees: number;
+    waste: number; // in kg
+  };
+  location: string;
+  badges: Badge[];
+};
+
+export type Quest = {
+  id: string;
+  title: string;
+  description:string;
+  points: number;
+  category: 'Waste' | 'Energy' | 'Water' | 'Community';
+  icon: LucideIcon;
+  isCompleted: boolean;
+};
+
+export type Badge = {
+  id: string;
+  name: string;
+  description: string;
+  icon: LucideIcon;
+};
+
+export type LeaderboardEntry = {
+  rank: number;
+  name: string;
+  avatarUrl: string;
+  score: number;
+};

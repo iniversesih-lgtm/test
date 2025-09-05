@@ -1,3 +1,5 @@
+'use client';
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
@@ -5,11 +7,6 @@ import { AppSidebar } from '@/components/AppSidebar';
 import { AppHeader } from '@/components/AppHeader';
 import { Toaster } from "@/components/ui/toaster";
 import { usePathname } from 'next/navigation';
-
-export const metadata: Metadata = {
-  title: 'EcoAction',
-  description: 'Gamified environmental education for a greener world.',
-};
 
 export default function RootLayout({
   children,

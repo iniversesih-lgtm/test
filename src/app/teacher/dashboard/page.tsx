@@ -1,6 +1,9 @@
+'use client';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { StatCard } from "@/components/dashboard/StatCard";
 import { Users, BookOpen, CheckCircle } from "lucide-react";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 export default function TeacherDashboardPage() {
   return (
@@ -15,19 +18,25 @@ export default function TeacherDashboardPage() {
         <CardHeader>
           <CardTitle>Quick Actions</CardTitle>
         </CardHeader>
-        <CardContent className="flex gap-4">
-          <button className="flex items-center gap-2 p-4 border rounded-lg hover:bg-secondary">
-            <Users />
-            <span>Manage Students</span>
-          </button>
-          <button className="flex items-center gap-2 p-4 border rounded-lg hover:bg-secondary">
-            <BookOpen />
-            <span>Create Quest</span>
-          </button>
-           <button className="flex items-center gap-2 p-4 border rounded-lg hover:bg-secondary">
-            <CheckCircle />
-            <span>Review Submissions</span>
-          </button>
+        <CardContent className="flex flex-wrap gap-4">
+          <Button asChild>
+            <Link href="/teacher/students" className="flex items-center gap-2">
+              <Users />
+              <span>Manage Students</span>
+            </Link>
+          </Button>
+          <Button asChild>
+            <Link href="/teacher/quests" className="flex items-center gap-2">
+              <BookOpen />
+              <span>Create Quest</span>
+            </Link>
+          </Button>
+           <Button asChild>
+            <Link href="/teacher/submissions" className="flex items-center gap-2">
+              <CheckCircle />
+              <span>Review Submissions</span>
+            </Link>
+          </Button>
         </CardContent>
       </Card>
       <Card>

@@ -2,6 +2,7 @@ import { Award, Droplets, Leaf, Medal, Recycle, Star, TreePine, Wind } from "luc
 import type { Badge as BadgeType, Quest as QuestType, User as UserType, LeaderboardEntry as LeaderboardEntryType } from "./types";
 
 export const user: UserType = {
+  id: "STU-AARAV-SHARMA-123",
   name: "Aarav Sharma",
   email: "aarav.sharma@example.com",
   avatarUrl: "https://picsum.photos/100/100",
@@ -17,9 +18,12 @@ export const user: UserType = {
     { id: "b1", name: "Eco-Novice", description: "Complete your first quest.", icon: Star },
     { id: "b2", name: "Waste Warrior", description: "Complete 5 waste-related quests.", icon: Recycle },
   ],
+  role: 'student',
+  teacherId: "TCH-PRIYA-SINGH-456",
 };
 
 export const teacher: UserType = {
+  id: "TCH-PRIYA-SINGH-456",
   name: "Ms. Priya Singh",
   email: "priya.singh@example.com",
   avatarUrl: "https://picsum.photos/100/100?t=1",
@@ -32,6 +36,8 @@ export const teacher: UserType = {
   },
   location: "Punjab",
   badges: [],
+  role: 'teacher',
+  studentIds: ["STU-AARAV-SHARMA-123", "STU-RIYA-GUPTA-789"],
 };
 
 export const quests: QuestType[] = [

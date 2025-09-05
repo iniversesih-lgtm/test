@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 
 export type User = {
+  id: string;
   name: string;
   email: string;
   avatarUrl: string;
@@ -13,6 +14,9 @@ export type User = {
   };
   location: string;
   badges: Badge[];
+  role: 'student' | 'teacher';
+  teacherId?: string;
+  studentIds?: string[];
 };
 
 export type Quest = {

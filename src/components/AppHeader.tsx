@@ -12,6 +12,7 @@ const pageTitles: { [key: string]: string } = {
   '/teacher/dashboard': 'Teacher Dashboard',
   '/teacher/students': 'Manage Students',
   '/teacher/quests': 'Manage Quests',
+  '/teacher/submissions': 'Review Submissions',
 };
 
 export function AppHeader() {

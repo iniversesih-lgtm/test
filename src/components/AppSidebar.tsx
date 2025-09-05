@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Award, LayoutDashboard, Leaf, Sprout, Trophy, LogOut, Users, BookOpen } from 'lucide-react';
+import { Award, LayoutDashboard, Leaf, Sprout, Trophy, LogOut, Users, BookOpen, CheckCircle } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
@@ -28,6 +28,7 @@ const teacherMenuItems = [
   { href: '/teacher/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/teacher/students', label: 'Students', icon: Users },
   { href: '/teacher/quests', label: 'Manage Quests', icon: BookOpen },
+  { href: '/teacher/submissions', label: 'Submissions', icon: CheckCircle },
 ];
 
 
@@ -89,7 +90,7 @@ export function AppSidebar() {
             </Avatar>
             <div className="flex flex-col overflow-hidden">
               <span className="font-semibold text-sm text-sidebar-foreground truncate">{user.name}</span>
-              <span className="text-xs text-sidebar-foreground/70 truncate">{user.email}</span>
+              <span className="text-xs text-sidebar-foreground/70 truncate">{user.id}</span>
             </div>
           </div>
         </SidebarFooter>
@@ -156,7 +157,7 @@ export function TeacherSidebar() {
             </Avatar>
             <div className="flex flex-col overflow-hidden">
               <span className="font-semibold text-sm text-sidebar-foreground truncate">{teacher.name}</span>
-              <span className="text-xs text-sidebar-foreground/70 truncate">{teacher.email}</span>
+              <span className="text-xs text-sidebar-foreground/70 truncate">{teacher.id}</span>
             </div>
           </div>
         </SidebarFooter>

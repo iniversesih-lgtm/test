@@ -11,7 +11,7 @@ export default function LoginPage() {
                     Welcome to EcoAction
                 </h1>
                 <p className="text-sm text-muted-foreground">
-                    Enter your credentials to sign in
+                    Select a role to use a demo account.
                 </p>
             </div>
             <LoginForm />

@@ -29,15 +29,28 @@ export function LoginForm({ className, ...props }: LoginFormProps) {
     register,
     handleSubmit,
     setValue,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<FormData>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
+      email: 'student@ecoaction.com',
+      password: 'password',
       role: 'student',
     },
   });
   const router = useRouter();
   const { toast } = useToast();
+  const role = watch('role');
+
+  React.useEffect(() => {
+    if (role === 'student') {
+      setValue('email', 'student@ecoaction.com');
+    } else {
+      setValue('email', 'teacher@ecoaction.com');
+    }
+    setValue('password', 'password');
+  }, [role, setValue]);
 
   async function onSubmit(data: FormData) {
     await new Promise(resolve => setTimeout(resolve, 1000));

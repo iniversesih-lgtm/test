@@ -23,7 +23,7 @@ export default function ManageQuestsPage() {
             <div className="flex justify-end p-4">
                 <Button variant="outline" size="sm">Edit</Button>
             </div>
-          </Card>>
+          </Card>
         ))}
       </div>
     </div>

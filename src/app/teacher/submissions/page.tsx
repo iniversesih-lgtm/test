@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
 import { useToast } from "@/hooks/use-toast";
-import { submissions as initialSubmissions } from "@/lib/data";
+import { submissions as initialSubmissions, user, quests } from "@/lib/data";
 
 
 export default function ReviewSubmissionsPage() {
@@ -15,10 +15,18 @@ export default function ReviewSubmissionsPage() {
     const { toast } = useToast();
 
     const handleApprove = (studentName: string, questTitle: string, index: number) => {
+        const submission = submissions[index];
+        const quest = quests.find(q => q.title === questTitle);
+
+        if (quest && submission.studentId === user.id) {
+            user.points += quest.points;
+        }
+        
         toast({
             title: "Submission Approved",
-            description: `${studentName}'s submission for "${questTitle}" has been approved.`,
+            description: `${studentName}'s submission for "${questTitle}" has been approved. ${quest?.points || 0} points awarded.`,
         });
+
         setSubmissions(prev => prev.filter((_, i) => i !== index));
     };
 

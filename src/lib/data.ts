@@ -75,3 +75,22 @@ export const globalLeaderboard: LeaderboardEntryType[] = [
     { id: "STU-RIYA-GUPTA-789", rank: 6, name: "Riya Gupta", avatarUrl: "https://picsum.photos/100/100?a=1", score: 1800 },
     { id: "STU-AARAV-SHARMA-123", rank: 7, name: "Aarav Sharma", avatarUrl: "https://picsum.photos/100/100?a=2", score: 1250 },
 ];
+
+export const submissions = [
+    {
+        studentId: "STU-AARAV-SHARMA-123",
+        studentName: "Aarav Sharma",
+        studentAvatar: "https://picsum.photos/100/100?a=2",
+        questTitle: "DIY Compost Bin",
+        submissionImage: "https://picsum.photos/400/300?q=2",
+        comments: "It was fun making this! My family is excited to start composting.",
+    },
+    {
+        studentId: "STU-RIYA-GUPTA-789",
+        studentName: "Riya Gupta",
+        studentAvatar: "https://picsum.photos/100/100?a=1",
+        questTitle: "Waste Segregation 101",
+        submissionImage: "https://picsum.photos/400/300?q=1",
+        comments: "We have been segregating for a week now.",
+    }
+];

@@ -1,5 +1,5 @@
 import { Award, Droplets, Leaf, Medal, Recycle, Star, TreePine, Wind } from "lucide-react";
-import type { Badge as BadgeType, Quest as QuestType, User as UserType, LeaderboardEntry as LeaderboardEntryType } from "./types";
+import type { Badge as BadgeType, Quest as QuestType, User as UserType, LeaderboardEntry as LeaderboardEntryType, FeedPost } from "./types";
 
 export const user: UserType = {
   id: "STU-AARAV-SHARMA-123",
@@ -20,6 +20,7 @@ export const user: UserType = {
   ],
   role: 'student',
   teacherId: "TCH-PRIYA-SINGH-456",
+  friendIds: ["STU-RIYA-GUPTA-789"],
 };
 
 export const teacher: UserType = {
@@ -92,5 +93,44 @@ export const submissions = [
         questTitle: "Community Cleanup Drive",
         submissionImage: "https://picsum.photos/400/300?q=3",
         comments: "It was great to clean up the park!",
+    }
+];
+
+export const feedPosts: FeedPost[] = [
+    {
+        id: "post1",
+        userId: "STU-RIYA-GUPTA-789",
+        userName: "Riya Gupta",
+        userAvatar: "https://picsum.photos/100/100?a=1",
+        mediaUrl: "https://picsum.photos/600/800?feed=1",
+        mediaType: 'image',
+        caption: "Planted a new tree in my backyard today! Let's make our planet greener. #EcoWarrior",
+        timestamp: "2 hours ago",
+        likes: 15,
+        comments: 4,
+    },
+    {
+        id: "post2",
+        userId: "STU-AARAV-SHARMA-123",
+        userName: "Aarav Sharma",
+        userAvatar: "https://picsum.photos/100/100?a=2",
+        mediaUrl: "https://picsum.photos/600/600?feed=2",
+        mediaType: 'image',
+        caption: "Finished my DIY compost bin. Turning waste into wealth!",
+        timestamp: "1 day ago",
+        likes: 22,
+        comments: 8,
+    },
+     {
+        id: "post3",
+        userId: "STU-SAMEER-SINGH-456",
+        userName: "Sameer Singh",
+        userAvatar: "https://picsum.photos/100/100?a=3",
+        mediaUrl: "https://picsum.photos/600/700?feed=3",
+        mediaType: 'image',
+        caption: "Participated in a beach cleanup today. It's sad to see so much plastic, but feels good to make a difference.",
+        timestamp: "3 days ago",
+        likes: 45,
+        comments: 12,
     }
 ];

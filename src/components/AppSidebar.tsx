@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Award, LayoutDashboard, Leaf, Sprout, Trophy, LogOut, Users, BookOpen, CheckCircle, User as UserIcon } from 'lucide-react';
+import { Award, LayoutDashboard, Leaf, Sprout, Trophy, LogOut, Users, BookOpen, CheckCircle, User as UserIcon, Camera } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
@@ -19,9 +19,11 @@ import { useRouter } from 'next/navigation';
 
 const studentMenuItems = [
   { href: '/profile', label: 'My Profile', icon: UserIcon },
+  { href: '/feed', label: 'EcoFeed', icon: Camera },
   { href: '/quests', label: 'Eco-Quests', icon: Sprout },
   { href: '/rewards', label: 'Rewards', icon: Award },
   { href: '/leaderboard', label: 'Leaderboard', icon: Trophy },
+  { href: '/friends', label: 'Friends', icon: Users },
 ];
 
 const teacherMenuItems = [

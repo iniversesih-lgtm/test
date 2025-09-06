@@ -17,6 +17,7 @@ export type User = {
   role: 'student' | 'teacher';
   teacherId?: string;
   studentIds?: string[];
+  friendIds?: string[];
 };
 
 export type Quest = {
@@ -43,3 +44,16 @@ export type LeaderboardEntry = {
   avatarUrl: string;
   score: number;
 };
+
+export type FeedPost = {
+    id: string;
+    userId: string;
+    userName: string;
+    userAvatar: string;
+    mediaUrl: string;
+    mediaType: 'image' | 'video';
+    caption: string;
+    timestamp: string;
+    likes: number;
+    comments: number;
+}

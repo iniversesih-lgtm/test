@@ -9,6 +9,8 @@ const pageTitles: { [key: string]: string } = {
   '/quests': 'Eco-Quests',
   '/rewards': 'Rewards Gallery',
   '/leaderboard': 'Leaderboard',
+  '/friends': 'Friends',
+  '/feed': 'EcoFeed',
   '/login': 'Login',
   '/teacher/dashboard': 'Teacher Dashboard',
   '/teacher/profile': 'My Profile',

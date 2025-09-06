@@ -30,32 +30,68 @@ export function LevelProgressSapling({ points }: LevelProgressSaplingProps) {
                 <TooltipProvider>
                     <Tooltip>
                         <TooltipTrigger>
-                            <div className="w-48 h-48 flex items-end justify-center">
-                                <svg viewBox="0 0 100 100" className="w-full h-full">
+                            <div className="w-48 h-48 flex items-center justify-center">
+                                <svg viewBox="0 0 200 200" className="w-full h-full">
                                     <title>A growing sapling representing user level</title>
-                                    {/* Base */}
-                                    <path d="M 48,95 C 48,95 52,95 52,95 L 52,80 C 52,80 48,80 48,80 Z" fill="#A0522D" />
-
-                                    {/* Stage 1 */}
-                                    {stage >= 1 && <path d="M 50,80 Q 52,60 55,50" stroke="#8B4513" strokeWidth="2" fill="none" />}
-
-                                    {/* Stage 2 */}
-                                    {stage >= 2 && <path d="M 50,80 Q 48,65 45,55" stroke="#8B4513" strokeWidth="2.5" fill="none" />}
-                                    {stage >= 2 && <circle cx="56" cy="49" r="5" fill="#228B22" />}
-
-                                    {/* Stage 3 */}
-                                    {stage >= 3 && <path d="M 50,70 Q 55,50 60,35" stroke="#8B4513" strokeWidth="3" fill="none" />}
-                                    {stage >= 3 && <circle cx="44" cy="54" r="6" fill="#228B22" />}
                                     
-                                    {/* Stage 4 */}
-                                    {stage >= 4 && <path d="M 50,60 Q 45,40 40,25" stroke="#8B4513" strokeWidth="3.5" fill="none" />}
-                                    {stage >= 4 && <circle cx="61" cy="34" r="7" fill="#006400" />}
-                                    
-                                    {/* Stage 5 */}
-                                    {stage >= 5 && <path d="M 50,80 C 50,60 60,50 70,40" stroke="#8B4513" strokeWidth="4" fill="none" />}
-                                    {stage >= 5 && <circle cx="39" cy="24" r="8" fill="#006400" />}
-                                    {stage >= 5 && <circle cx="71" cy="39" r="6" fill="#2E8B57" />}
+                                    {/* Ground */}
+                                    <path d="M 0,180 C 50,170 150,170 200,180 L 200,200 L 0,200 Z" fill="#967969" />
 
+                                    {/* Stage 1: Sprout */}
+                                    {stage >= 1 && (
+                                        <g>
+                                            <path d="M 100,180 Q 95,150 105,140" stroke="#6B8E23" strokeWidth="4" fill="none" />
+                                            <path d="M 105,140 C 115,145 110,155 100,150" fill="#8FBC8F" />
+                                            <path d="M 105,140 C 95,135 100,125 110,130" fill="#8FBC8F" />
+                                        </g>
+                                    )}
+
+                                    {/* Stage 2: Sapling */}
+                                    {stage >= 2 && (
+                                        <g>
+                                            <path d="M 100,180 Q 102,120 90,110" stroke="#A0522D" strokeWidth="5" fill="none" />
+                                            <path d="M 90,110 C 80,115 85,125 95,120" fill="#6B8E23" />
+                                            <path d="M 90,110 C 100,105 95,95 105,100" fill="#6B8E23" />
+                                            <path d="M 98,140 C 88,145 83,135 93,130" fill="#8FBC8F" />
+                                        </g>
+                                    )}
+
+                                    {/* Stage 3: Young Tree */}
+                                    {stage >= 3 && (
+                                         <g>
+                                            <path d="M 100,180 L 100,90" stroke="#8B4513" strokeWidth="8" />
+                                            <path d="M 100,120 Q 80,110 70,125" stroke="#8B4513" strokeWidth="4" fill="none"/>
+                                            <ellipse cx="100" cy="80" rx="30" ry="25" fill="#556B2F" />
+                                            <ellipse cx="80" cy="85" rx="25" ry="20" fill="#6B8E23" />
+                                            <ellipse cx="120" cy="85" rx="25" ry="20" fill="#6B8E23" />
+                                        </g>
+                                    )}
+                                    
+                                    {/* Stage 4: Growing Tree */}
+                                    {stage >= 4 && (
+                                        <g>
+                                            <path d="M 100,180 L 100,70" stroke="#8B4513" strokeWidth="12" />
+                                            <path d="M 100,140 Q 120,130 130,145" stroke="#8B4513" strokeWidth="5" fill="none"/>
+                                            <path d="M 100,110 Q 80,100 70,115" stroke="#8B4513" strokeWidth="5" fill="none"/>
+                                            <ellipse cx="100" cy="60" rx="45" ry="35" fill="#2E8B57" />
+                                            <ellipse cx="75" cy="70" rx="35" ry="25" fill="#3CB371" />
+                                            <ellipse cx="125" cy="70" rx="35" ry="25" fill="#3CB371" />
+                                        </g>
+                                    )}
+                                    
+                                    {/* Stage 5: Full Tree */}
+                                    {stage >= 5 && (
+                                        <g>
+                                            <path d="M 100,180 L 100,60" stroke="#8B4513" strokeWidth="15" />
+                                            <path d="M 100,150 Q 130,130 140,150" stroke="#8B4513" strokeWidth="6" fill="none"/>
+                                            <path d="M 100,120 Q 70,100 60,120" stroke="#8B4513" strokeWidth="6" fill="none"/>
+                                            <path d="M 100,90 Q 120,80 130,90" stroke="#8B4513" strokeWidth="5" fill="none"/>
+                                            <ellipse cx="100" cy="50" rx="60" ry="45" fill="#006400" />
+                                            <ellipse cx="70" cy="60" rx="40" ry="30" fill="#228B22" />
+                                            <ellipse cx="130" cy="60" rx="40" ry="30" fill="#228B22" />
+                                            <ellipse cx="100" cy="35" rx="30" ry="25" fill="#556B2F" />
+                                        </g>
+                                    )}
                                 </svg>
                             </div>
                         </TooltipTrigger>
@@ -71,3 +107,5 @@ export function LevelProgressSapling({ points }: LevelProgressSaplingProps) {
         </Card>
     );
 }
+
+    

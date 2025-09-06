@@ -19,7 +19,7 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased bg-background">
         <Layout>{children}</Layout>
@@ -32,13 +32,13 @@ export default function RootLayout({
 // Conditionally render layout to exclude sidebar and header from login page
 function Layout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isLoginPage = pathname === '/login';
-  const isTeacherRoute = pathname.startsWith('/teacher');
+  const isLoginPage = pathname === '/login' || pathname === '/signup';
 
   if (isLoginPage) {
     return <>{children}</>;
   }
 
+  const isTeacherRoute = pathname.startsWith('/teacher');
   const SidebarComponent = isTeacherRoute ? TeacherSidebar : AppSidebar;
 
   return (

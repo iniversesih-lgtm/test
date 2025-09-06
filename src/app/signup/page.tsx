@@ -4,11 +4,11 @@ import Link from 'next/link';
 
 export default function SignupPage() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-background">
-        <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-background bg-pattern">
+        <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[380px] bg-card p-8 rounded-2xl shadow-xl">
             <div className="flex flex-col space-y-2 text-center">
-                <Leaf className="mx-auto h-8 w-8 text-primary" />
-                <h1 className="text-2xl font-semibold tracking-tight">
+                <Leaf className="mx-auto h-10 w-10 text-primary" />
+                <h1 className="text-3xl font-bold tracking-tight font-headline">
                     Create an account
                 </h1>
                 <p className="text-sm text-muted-foreground">
@@ -20,7 +20,7 @@ export default function SignupPage() {
                 Already have an account?{' '}
                 <Link
                     href="/login"
-                    className="underline underline-offset-4 hover:text-primary"
+                    className="underline underline-offset-4 hover:text-primary font-semibold"
                 >
                     Sign In
                 </Link>

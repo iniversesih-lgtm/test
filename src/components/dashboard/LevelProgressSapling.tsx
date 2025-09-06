@@ -7,13 +7,11 @@ interface LevelProgressSaplingProps {
   points: number;
 }
 
-// Simple linear growth for demo purposes
 const getSaplingStage = (points: number) => {
-    const level = Math.floor(points / 1000);
-    if (level < 1) return 1;
-    if (level < 2) return 2;
-    if (level < 3) return 3;
-    if (level < 4) return 4;
+    if (points <= 250) return 1;
+    if (points <= 500) return 2;
+    if (points <= 750) return 3;
+    if (points <= 1000) return 4;
     return 5; // Max stage
 };
 

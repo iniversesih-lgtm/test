@@ -6,8 +6,11 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Camera } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import { user } from "@/lib/data";
+import { Globe, ImageIcon, VideoIcon } from "lucide-react";
 
-export function CreatePostDialog({ children }: { children: React.ReactNode }) {
+export function CreatePost() {
   const { toast } = useToast();
 
   const handleSubmit = () => {
@@ -18,37 +21,31 @@ export function CreatePostDialog({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <Dialog>
-      <DialogTrigger asChild>
-        {children}
-      </DialogTrigger>
-      <DialogContent className="sm:max-w-[425px]">
-        <DialogHeader>
-          <DialogTitle>Create New Post</DialogTitle>
-          <DialogDescription>
-            Share your latest eco-friendly activity with the community.
-          </DialogDescription>
-        </DialogHeader>
-        <div className="grid gap-4 py-4">
-          <div className="grid w-full max-w-sm items-center gap-1.5">
-            <Label htmlFor="picture">Upload Photo/Video</Label>
-            <div className="flex items-center gap-2">
-                <Input id="picture" type="file" className="text-sm"/>
-                <Camera className="h-5 w-5 text-muted-foreground" />
-            </div>
-            <p className="text-xs text-muted-foreground">Show us what you've been up to!</p>
-          </div>
-          <div className="grid w-full gap-1.5">
-            <Label htmlFor="caption">Caption</Label>
-            <Textarea placeholder="Write a caption..." id="caption" />
-          </div>
+    <div className="flex gap-4 p-4 border-b">
+        <Avatar className="h-12 w-12">
+            <AvatarImage src={user.avatarUrl} alt={user.name} data-ai-hint="profile avatar" />
+            <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+        </Avatar>
+        <div className="flex-1 space-y-4">
+            <Textarea
+                placeholder="What's happening?"
+                className="text-lg border-none focus-visible:ring-0 ring-offset-0 p-0 shadow-none"
+                rows={2}
+            />
+             <div className="flex justify-between items-center">
+                <div className="flex gap-4 text-primary">
+                   <button className="p-2 rounded-full hover:bg-primary/10">
+                        <ImageIcon className="h-5 w-5" />
+                        <span className="sr-only">Add image</span>
+                   </button>
+                    <button className="p-2 rounded-full hover:bg-primary/10">
+                        <VideoIcon className="h-5 w-5" />
+                        <span className="sr-only">Add video</span>
+                    </button>
+                </div>
+                <Button onClick={handleSubmit} className="rounded-full font-bold">Post</Button>
+             </div>
         </div>
-        <DialogFooter>
-          <DialogClose asChild>
-            <Button type="submit" onClick={handleSubmit}>Share Post</Button>
-          </DialogClose>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    </div>
   );
 }

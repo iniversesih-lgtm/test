@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Award, LayoutDashboard, Leaf, Sprout, Trophy, LogOut, Users, BookOpen, CheckCircle, User as UserIcon, Camera } from 'lucide-react';
+import { Award, LayoutDashboard, Leaf, Sprout, Trophy, LogOut, Users, BookOpen, CheckCircle, User as UserIcon, Camera, Settings } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
@@ -26,6 +26,7 @@ const studentMenuItems = [
   { href: '/rewards', label: 'Rewards', icon: Award },
   { href: '/leaderboard', label: 'Leaderboard', icon: Trophy },
   { href: '/friends', label: 'Friends', icon: Users },
+  { href: '/settings', label: 'Settings', icon: Settings },
 ];
 
 const teacherMenuItems = [
@@ -34,6 +35,7 @@ const teacherMenuItems = [
   { href: '/teacher/students', label: 'Students', icon: Users },
   { href: '/teacher/quests', label: 'Manage Quests', icon: BookOpen },
   { href: '/teacher/submissions', label: 'Submissions', icon: CheckCircle },
+  { href: '/settings', label: 'Settings', icon: Settings },
 ];
 
 
@@ -73,17 +75,6 @@ export function AppSidebar() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
-             <SidebarMenuItem>
-              <SidebarMenuButton
-                onClick={handleLogout}
-                tooltip={{ children: 'Logout' }}
-                variant="default"
-                size="lg"
-              >
-                <LogOut />
-                <span>Logout</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
           </SidebarMenu>
         </SidebarContent>
         
@@ -99,7 +90,6 @@ export function AppSidebar() {
                   <span className="text-xs text-sidebar-foreground/70 truncate">{user.id}</span>
                 </div>
             </Link>
-            <ThemeToggle />
           </div>
         </SidebarFooter>
       </div>
@@ -143,17 +133,6 @@ export function TeacherSidebar() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
-             <SidebarMenuItem>
-              <SidebarMenuButton
-                onClick={handleLogout}
-                tooltip={{ children: 'Logout' }}
-                variant="default"
-                size="lg"
-              >
-                <LogOut />
-                <span>Logout</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
           </SidebarMenu>
         </SidebarContent>
         
@@ -169,7 +148,6 @@ export function TeacherSidebar() {
                 <span className="text-xs text-sidebar-foreground/70 truncate">{teacher.id}</span>
               </div>
             </Link>
-            <ThemeToggle />
           </div>
         </SidebarFooter>
       </div>

@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -15,6 +16,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { user, teacher } from '@/lib/data';
 import { useRouter } from 'next/navigation';
+import { ThemeToggle } from './ThemeToggle';
 
 
 const studentMenuItems = [
@@ -86,16 +88,19 @@ export function AppSidebar() {
         </SidebarContent>
         
         <SidebarFooter className="p-4 border-t border-sidebar-border mt-auto">
-          <Link href="/profile" className="flex items-center gap-3 group">
-            <Avatar className="h-10 w-10">
-              <AvatarImage src={user.avatarUrl} alt={user.name} data-ai-hint="profile avatar" />
-              <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
-            </Avatar>
-            <div className="flex flex-col overflow-hidden">
-              <span className="font-semibold text-sm text-sidebar-foreground truncate group-hover:underline">{user.name}</span>
-              <span className="text-xs text-sidebar-foreground/70 truncate">{user.id}</span>
-            </div>
-          </Link>
+          <div className="flex items-center justify-between">
+            <Link href="/profile" className="flex items-center gap-3 group overflow-hidden">
+                <Avatar className="h-10 w-10">
+                  <AvatarImage src={user.avatarUrl} alt={user.name} data-ai-hint="profile avatar" />
+                  <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <div className="flex flex-col overflow-hidden">
+                  <span className="font-semibold text-sm text-sidebar-foreground truncate group-hover:underline">{user.name}</span>
+                  <span className="text-xs text-sidebar-foreground/70 truncate">{user.id}</span>
+                </div>
+            </Link>
+            <ThemeToggle />
+          </div>
         </SidebarFooter>
       </div>
     </Sidebar>
@@ -153,16 +158,19 @@ export function TeacherSidebar() {
         </SidebarContent>
         
         <SidebarFooter className="p-4 border-t border-sidebar-border mt-auto">
-          <Link href="/teacher/profile" className="flex items-center gap-3 group">
-            <Avatar className="h-10 w-10">
-              <AvatarImage src={teacher.avatarUrl} alt={teacher.name} data-ai-hint="profile avatar" />
-              <AvatarFallback>{teacher.name.charAt(0)}</AvatarFallback>
-            </Avatar>
-            <div className="flex flex-col overflow-hidden">
-              <span className="font-semibold text-sm text-sidebar-foreground truncate group-hover:underline">{teacher.name}</span>
-              <span className="text-xs text-sidebar-foreground/70 truncate">{teacher.id}</span>
-            </div>
-          </Link>
+          <div className="flex items-center justify-between">
+            <Link href="/teacher/profile" className="flex items-center gap-3 group overflow-hidden">
+              <Avatar className="h-10 w-10">
+                <AvatarImage src={teacher.avatarUrl} alt={teacher.name} data-ai-hint="profile avatar" />
+                <AvatarFallback>{teacher.name.charAt(0)}</AvatarFallback>
+              </Avatar>
+              <div className="flex flex-col overflow-hidden">
+                <span className="font-semibold text-sm text-sidebar-foreground truncate group-hover:underline">{teacher.name}</span>
+                <span className="text-xs text-sidebar-foreground/70 truncate">{teacher.id}</span>
+              </div>
+            </Link>
+            <ThemeToggle />
+          </div>
         </SidebarFooter>
       </div>
     </Sidebar>

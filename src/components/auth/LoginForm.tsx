@@ -45,6 +45,24 @@ export function LoginForm({ className, ...props }: LoginFormProps) {
 
   async function onSubmit(data: FormData) {
     await new Promise(resolve => setTimeout(resolve, 1000));
+
+    // Demo error handling
+    if (data.email === 'fail@example.com') {
+        toast({
+            title: "Login Failed",
+            description: "Incorrect email or password. Please try again.",
+            variant: "destructive",
+        });
+        return;
+    }
+    if (data.email === 'no-user@example.com') {
+        toast({
+            title: "Login Failed",
+            description: "No account found with that email address.",
+            variant: "destructive",
+        });
+        return;
+    }
     
     toast({
         title: "Login Successful",
@@ -54,7 +72,7 @@ export function LoginForm({ className, ...props }: LoginFormProps) {
     if (data.role === 'teacher') {
       router.push('/teacher/dashboard');
     } else {
-      router.push('/');
+      router.push('/profile');
     }
   }
 

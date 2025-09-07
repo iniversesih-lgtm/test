@@ -49,6 +49,16 @@ export function SignupForm({ className, ...props }: SignupFormProps) {
 
   async function onSubmit(data: FormData) {
     await new Promise(resolve => setTimeout(resolve, 1000));
+
+    // Demo error handling
+    if (data.email === 'taken@example.com') {
+        toast({
+            title: "Account Creation Failed",
+            description: "An account with this email already exists.",
+            variant: "destructive",
+        });
+        return;
+    }
     
     toast({
         title: "Account Created!",

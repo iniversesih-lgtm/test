@@ -1,6 +1,6 @@
 import { feedPosts, localLeaderboard } from "@/lib/data";
 import { FeedPostCard } from "@/components/feed/FeedPostCard";
-import { CreatePost } from "@/components/feed/CreatePost";
+import { CreatePost } from "@/components/feed/CreatePostDialog";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";

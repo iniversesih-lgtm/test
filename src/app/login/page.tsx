@@ -1,3 +1,4 @@
+
 import { LoginForm } from '@/components/auth/LoginForm';
 import { Leaf } from 'lucide-react';
 import Link from 'next/link';
@@ -5,14 +6,14 @@ import Link from 'next/link';
 export default function LoginPage() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background bg-pattern">
-        <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[380px] bg-card p-8 rounded-2xl shadow-xl">
+        <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[400px] bg-card p-10 rounded-2xl shadow-xl">
             <div className="flex flex-col space-y-2 text-center">
-                <Leaf className="mx-auto h-10 w-10 text-primary" />
+                <Leaf className="mx-auto h-12 w-12 text-primary" />
                 <h1 className="text-3xl font-bold tracking-tight font-headline">
-                    Welcome to EcoEd
+                    Welcome Back to EcoEd
                 </h1>
-                <p className="text-sm text-muted-foreground">
-                    Select a role to sign in to your demo account.
+                <p className="text-md text-muted-foreground">
+                    Enter your credentials to sign in.
                 </p>
             </div>
             <LoginForm />

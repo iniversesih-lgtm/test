@@ -23,6 +23,8 @@ export function AppHeader() {
   const pathname = usePathname();
   let title = pageTitles[pathname] || 'EcoEd';
 
+  // This check is intentionally simple for the prototype.
+  // A real app would fetch the student's name.
   if (pathname.startsWith('/teacher/students/')) {
     title = "Student Profile";
   }

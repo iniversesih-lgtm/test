@@ -1,13 +1,16 @@
 'use client';
 
 import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
 import { useToast } from "@/hooks/use-toast";
 import { submissions as initialSubmissions, user, quests } from "@/lib/data";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "@/components/ui/dialog";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 
 
 export default function ReviewSubmissionsPage() {
@@ -45,7 +48,7 @@ export default function ReviewSubmissionsPage() {
       {submissions.length > 0 ? (
         <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
             {submissions.map((submission, index) => (
-                <Card key={index}>
+                <Card key={index} className="flex flex-col">
                     <CardHeader>
                         <Link href={`/teacher/students/${submission.studentId}`} className="flex items-center gap-4 group">
                             <Avatar>
@@ -58,7 +61,7 @@ export default function ReviewSubmissionsPage() {
                             </div>
                         </Link>
                     </CardHeader>
-                    <CardContent className="space-y-4">
+                    <CardContent className="space-y-4 flex-grow">
                         <div className="aspect-video w-full overflow-hidden rounded-md">
                             <Image src={submission.submissionImage} alt={`Submission for ${submission.questTitle}`} width={400} height={300} className="object-cover w-full h-full" data-ai-hint="quest submission" />
                         </div>
@@ -67,11 +70,34 @@ export default function ReviewSubmissionsPage() {
                                 {submission.comments}
                             </blockquote>
                         )}
-                        <div className="flex justify-end gap-2">
-                            <Button variant="outline" onClick={() => handleRequestRevision(submission.studentName, submission.questTitle, index)}>Request Revision</Button>
-                            <Button onClick={() => handleApprove(submission.studentName, submission.questTitle, index)}>Approve</Button>
-                        </div>
                     </CardContent>
+                    <CardFooter className="flex justify-end gap-2">
+                         <Dialog>
+                            <DialogTrigger asChild>
+                                <Button variant="outline">Request Revision</Button>
+                            </DialogTrigger>
+                            <DialogContent>
+                                <DialogHeader>
+                                    <DialogTitle>Request Revision</DialogTitle>
+                                    <DialogDescription>
+                                        Provide feedback for {submission.studentName} on their submission for "{submission.questTitle}".
+                                    </DialogDescription>
+                                </DialogHeader>
+                                <div className="grid gap-4 py-4">
+                                     <div className="grid w-full gap-1.5">
+                                        <Label htmlFor="feedback">Feedback Comments</Label>
+                                        <Textarea placeholder="e.g., 'Great start, but can you show the compost being mixed?'" id="feedback" />
+                                    </div>
+                                </div>
+                                <DialogFooter>
+                                    <DialogClose asChild>
+                                        <Button variant="destructive" onClick={() => handleRequestRevision(submission.studentName, submission.questTitle, index)}>Send Feedback</Button>
+                                    </DialogClose>
+                                </DialogFooter>
+                            </DialogContent>
+                        </Dialog>
+                        <Button onClick={() => handleApprove(submission.studentName, submission.questTitle, index)}>Approve</Button>
+                    </CardFooter>
                 </Card>
             ))}
         </div>

@@ -1,11 +1,9 @@
 
 import type { Metadata } from 'next';
 import './globals.css';
-import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
-import { AppSidebar, TeacherSidebar } from '@/components/AppSidebar';
-import { AppHeader } from '@/components/AppHeader';
 import { Toaster } from "@/components/ui/toaster";
 import { Layout } from '@/components/Layout';
+import { SplashScreen } from '@/components/SplashScreen';
 
 
 export const metadata: Metadata = {
@@ -27,6 +25,7 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased bg-background">
+          <SplashScreen />
           <Layout>{children}</Layout>
           <Toaster />
       </body>

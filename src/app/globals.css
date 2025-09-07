@@ -106,4 +106,32 @@ body {
         animation: sway 6s ease-in-out infinite;
         transform-origin: bottom center;
     }
+
+    @keyframes splash-fade-in {
+        0% {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes splash-fade-out {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    .splash-animation-in {
+        animation: splash-fade-in 1.5s ease-out forwards;
+    }
+    
+    .splash-animation-out {
+        animation: splash-fade-out 1s ease-in forwards;
+    }
 }

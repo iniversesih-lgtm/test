@@ -33,13 +33,13 @@ body {
     --chart-4: 10 89% 65%;
     --chart-5: 190 80% 45%;
     --radius: 0.8rem;
-    --sidebar-background: 210 16% 12%;
+    --sidebar-background: 200 100% 45%;
     --sidebar-foreground: 210 40% 98%;
     --sidebar-primary: 0 0% 100%;
-    --sidebar-primary-foreground: 210 16% 12%;
-    --sidebar-accent: 210 16% 22%;
+    --sidebar-primary-foreground: 200 100% 30%;
+    --sidebar-accent: 200 100% 50%;
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 210 16% 22%;
+    --sidebar-border: 200 100% 50%;
     --sidebar-ring: 45 100% 55%;
   }
   .dark {

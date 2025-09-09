@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -56,6 +57,7 @@ export default function ManageStudentsPage() {
                 </Avatar>
                 <div>
                     <p className="font-semibold">{student.name}</p>
+                    <p className="text-sm text-muted-foreground">ID: {student.id}</p>
                     <p className="text-sm text-muted-foreground">Score: {student.score}</p>
                 </div>
               </Link>

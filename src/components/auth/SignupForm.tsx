@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -63,6 +64,7 @@ export function SignupForm({ className, ...props }: SignupFormProps) {
     toast({
         title: "Account Created!",
         description: "Your account has been successfully created. Please log in.",
+        variant: "success",
     });
 
     router.push('/login');

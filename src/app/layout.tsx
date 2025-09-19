@@ -7,6 +7,7 @@ import { Layout } from '@/components/Layout';
 import { SplashScreen } from '@/components/SplashScreen';
 import { ThemeProvider } from "next-themes"
 import type { Metadata } from 'next';
+import { LanguageProvider } from '@/contexts/LanguageContext';
 
 
 // This part is not ideal for client components, but we'll leave it for now
@@ -38,9 +39,11 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-            <SplashScreen />
-            <Layout>{children}</Layout>
-            <Toaster />
+            <LanguageProvider>
+              <SplashScreen />
+              <Layout>{children}</Layout>
+              <Toaster />
+            </LanguageProvider>
           </ThemeProvider>
       </body>
     </html>

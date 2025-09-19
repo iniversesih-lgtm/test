@@ -1,32 +1,41 @@
+
 'use client';
 
 import { usePathname } from 'next/navigation';
 import { SidebarTrigger } from '@/components/ui/sidebar';
+import { useLanguage } from '@/contexts/LanguageContext';
 
-const pageTitles: { [key: string]: string } = {
-  '/': 'Student Dashboard',
-  '/profile': 'My Profile',
-  '/quests': 'Eco-Quests',
-  '/rewards': 'Rewards Gallery',
-  '/leaderboard': 'Leaderboard',
-  '/friends': 'Friends',
-  '/feed': 'EcoFeed',
-  '/login': 'Login',
-  '/teacher/dashboard': 'Teacher Dashboard',
-  '/teacher/profile': 'My Profile',
-  '/teacher/students': 'Manage Students',
-  '/teacher/quests': 'Manage Quests',
-  '/teacher/submissions': 'Review Submissions',
+const titles: { [key: string]: { [lang: string]: string } } = {
+  '/': { en: 'Student Dashboard', hi: 'छात्र डैशबोर्ड', pa: 'ਵਿਦਿਆਰਥੀ ਡੈਸ਼ਬੋਰਡ' },
+  '/profile': { en: 'My Profile', hi: 'मेरी प्रोफाइल', pa: 'ਮੇਰੀ ਪ੍ਰੋਫਾਈਲ' },
+  '/quests': { en: 'Eco-Quests', hi: 'इको-क्वेस्ट्स', pa: 'ਈਕੋ-ਕਵੈਸਟਸ' },
+  '/rewards': { en: 'Rewards Gallery', hi: 'पुरस्कार गैलरी', pa: 'ਇਨਾਮ ਗੈਲਰੀ' },
+  '/leaderboard': { en: 'Leaderboard', hi: 'लीडरबोर्ड', pa: 'ਲੀਡਰਬੋਰਡ' },
+  '/friends': { en: 'Friends', hi: 'दोस्त', pa: 'ਦੋਸਤ' },
+  '/feed': { en: 'EcoFeed', hi: 'इकोफ़ीड', pa: 'ਈਕੋਫੀਡ' },
+  '/settings': { en: 'Settings', hi: 'सेटिंग्स', pa: 'ਸੈਟਿੰਗਾਂ' },
+  '/login': { en: 'Login', hi: 'लॉग इन करें', pa: 'ਲਾਗਿਨ' },
+  '/teacher/dashboard': { en: 'Teacher Dashboard', hi: 'शिक्षक डैशबोर्ड', pa: 'ਅਧਿਆਪਕ ਡੈਸ਼ਬੋਰਡ' },
+  '/teacher/profile': { en: 'My Profile', hi: 'मेरी प्रोफाइल', pa: 'ਮੇਰੀ ਪ੍ਰੋਫਾਈਲ' },
+  '/teacher/students': { en: 'Manage Students', hi: 'छात्रों का प्रबंधन करें', pa: 'ਵਿਦਿਆਰਥੀਆਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ' },
+  '/teacher/quests': { en: 'Manage Quests', hi: 'क्वेस्ट्स प्रबंधित करें', pa: 'ਕਵੈਸਟਸ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ' },
+  '/teacher/submissions': { en: 'Review Submissions', hi: 'सबमिशन की समीक्षा करें', pa: 'ਸਬਮਿਸ਼ਨਾਂ ਦੀ ਸਮੀਖਿਆ ਕਰੋ' },
 };
 
 export function AppHeader() {
   const pathname = usePathname();
-  let title = pageTitles[pathname] || 'EcoEd';
+  const { language } = useLanguage();
+  
+  let currentTitle = titles[pathname]?.[language] || 'EcoEd';
 
   // This check is intentionally simple for the prototype.
   // A real app would fetch the student's name.
   if (pathname.startsWith('/teacher/students/')) {
-    title = "Student Profile";
+    currentTitle = {
+      en: "Student Profile",
+      hi: "छात्र प्रोफाइल",
+      pa: "ਵਿਦਿਆਰਥੀ ਪ੍ਰੋਫਾਈਲ"
+    }[language];
   }
 
   return (
@@ -34,7 +43,7 @@ export function AppHeader() {
       <div className="md:hidden">
         <SidebarTrigger />
       </div>
-      <h1 className="text-xl font-semibold md:text-2xl font-headline">{title}</h1>
+      <h1 className="text-xl font-semibold md:text-2xl font-headline">{currentTitle}</h1>
     </header>
   );
 }

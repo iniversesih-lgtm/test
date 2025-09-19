@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Award, LayoutDashboard, Leaf, Sprout, Trophy, LogOut, Users, BookOpen, CheckCircle, User as UserIcon, Camera, Settings } from 'lucide-react';
+import { Award, LayoutDashboard, Leaf, Sprout, Trophy, LogOut, Users, BookOpen, CheckCircle, User as UserIcon, Camera, Settings, Rss } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
@@ -21,7 +21,8 @@ import { ThemeToggle } from './ThemeToggle';
 
 const studentMenuItems = [
   { href: '/profile', label: 'My Profile', icon: UserIcon },
-  { href: '/feed', label: 'EcoFeed', icon: Camera },
+  { href: '/eco-snap', label: 'Eco Snap', icon: Camera },
+  { href: '/feed', label: 'EcoFeed', icon: Rss },
   { href: '/quests', label: 'Eco-Quests', icon: Sprout },
   { href: '/rewards', label: 'Rewards', icon: Award },
   { href: '/leaderboard', label: 'Leaderboard', icon: Trophy },

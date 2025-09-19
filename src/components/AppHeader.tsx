@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { usePathname } from 'next/navigation';
@@ -15,6 +16,7 @@ const titles: { [key: string]: { [lang: string]: string } } = {
   '/feed': { en: 'EcoFeed', hi: 'इकोफ़ीड', pa: 'ਈਕੋਫੀਡ' },
   '/settings': { en: 'Settings', hi: 'सेटिंग्स', pa: 'ਸੈਟਿੰਗਾਂ' },
   '/login': { en: 'Login', hi: 'लॉग इन करें', pa: 'ਲਾਗਿਨ' },
+  '/eco-snap': { en: 'Eco Snap', hi: 'इको स्नैप', pa: 'ਈਕੋ ਸਨੈਪ' },
   '/teacher/dashboard': { en: 'Teacher Dashboard', hi: 'शिक्षक डैशबोर्ड', pa: 'ਅਧਿਆਪਕ ਡੈਸ਼ਬੋਰਡ' },
   '/teacher/profile': { en: 'My Profile', hi: 'मेरी प्रोफाइल', pa: 'ਮੇਰੀ ਪ੍ਰੋਫਾਈਲ' },
   '/teacher/students': { en: 'Manage Students', hi: 'छात्रों का प्रबंधन करें', pa: 'ਵਿਦਿਆਰਥੀਆਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ' },
